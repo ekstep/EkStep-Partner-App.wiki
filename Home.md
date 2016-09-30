@@ -45,7 +45,7 @@ In Generic Partner App, there is  one configuration file(config.json) where Part
 
 <b>Source Code</b><br>
 1.Download the source code<br>
-  https://github.com/ekstep/Generic-Scripts-PUBLIC<br>
+  https://github.com/ekstep/EkStep-Partner-App<br>
 			  
 2. Unzip(extract) it<br>
 	
