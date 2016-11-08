@@ -367,8 +367,6 @@ The minimum requirements for Android Studio are:</h5><br>
 <b>Software required</b><br>
 1.Android studio<br>
    http://developer.android.com/sdk/index.html<br>
-
-
 2. JDK<br>
    http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html<br>
 
@@ -717,4 +715,4 @@ https://github.com/ekstep/EkStep-Partner-App
 https://github.com/ekstep/Common-Design/wiki/PARTNER-SDK-IMPLEMENTATION
 
 ### Telemtry V2 documentation:
-https://github.com/ekstep/Common-Design/wiki/Telemetry-V2
+https://community.ekstep.in/specifications-guides/53-telemetry-specification
