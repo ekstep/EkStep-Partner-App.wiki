@@ -1,15 +1,356 @@
 # Generic Partner Application
 
-Generic Partner App is distribution of data between Ekstep(Genie) and it's partner(Akshara,Aser etc).
+Generic Partner App is a distribution of data between Ekstep(Genie) and it's partner.
 
-Generic Partner App will launch from Genie App and get back to Genie after completion of all process.
+Generic Partner App will launch from Genie App and the Partner Apps to register, manage sessions and send partner data to Genie via Genie-Service SDK. After completion of all the process then the Partner app should launch a Genie App.
 
 Generic Partner App will register one time after successful registration. It could be start session and send partner data to Genie Services.
 
-In Generic Partner App, there is  one configuration file(config.json) where Partner can define their name and own set of rules like number of fields with description with their data types.
 
+### Genie Service Usage:
+The Genie service sdk is used by the Partner Apps to register, manage sessions and send partner data to Genie.
 
-<h5>The minimum requirements for Android Studio are:</h5>
+**1. Add dependencies in your build.gradle(app module) files**
+```java
+	buildscript {
+		repositories {
+			maven { url "https://platform.ekstep.in/downloads/content/repositories/releases" }
+		}
+	}
+    
+	repositories {
+		maven { url "https://platform.ekstep.in/downloads/content/repositories/releases" }
+	}
+
+	dependencies {
+		compile "org.ekstep.genieservices:sdks:1.0.+@aar"
+		compile "org.ekstep.genieservices:aidls:1.0.+@aar"
+	}
+```
+**2. Register Partner:**
+    Partner App will register only once. After successful registration it could be start session and send partner data to Genie Services
+```java
+    //Sample code
+    Partner partner = new Partner(context);
+	partner.register(partnerID, PublicKey, IResponseHandler);
+   
+    /**
+     * Register a partner with the specified partnerID and  publicKey
+     *
+     * @param partnerID       Unique Identifier of the Partner
+     * @param publicKey       Provide an appropriate RSA Public Key as a String in PEM format
+     *                        with the delimiter.
+     *                        <p>Example:</p>
+     *                        <p/>
+     *                        <p>-----BEGIN PUBLIC KEY-----
+     *                        MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDGdo5VYOK9cTrQQ+ajOxfHMgg/
+     *                        TDX77o/eVTUjcErLLYKBQ6qb8t/jCCuRNexIexRBldk4gC9STyuVWN8x2xkSildf
+     *                        Nch3KUTvwgJx1n2y/03tIHkimOxEONCg3rWPdiWx7nLdW4TuHbwZTZmMdhLjM4lI
+     *                        OSyoyYpX/JmDnxjq4QIDAQAB
+     *                        -----END PUBLIC KEY-----</p>
+     *                        <p/>
+     *                        <p>To generate an RSA Private key pair use,</p>
+     *                        <pre>openssl genrsa -out rsa_1024_priv.pem 1024</pre>
+     *                        <p>To generate the Public Key in PEM format use,</p>
+     *                        <pre>openssl rsa -pubout -in rsa_1024_priv.pem -out rsa_1024_pub.pem</pre>
+     *                        <p/>
+     * @param responseHandler {@link IResponseHandler} Handler to receive response data
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *   "id ":"ekstep",
+     *   "ver ":"1.0 ",
+     *   "ts ":"2016-03-28T15:25:49+05:30 ",
+     *   "params ":{
+     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *      "status ":"successful",
+     *      "err ":" ",
+     *      "errmsg ":" "
+     *   }
+     * }
+     * </pre>
+     * <p>
+     * <p>In case of a failed response, response.getError() could return one of the following:
+     * <p>MISSING_PARTNER_ID - partnerID is not provided</p>
+     * <p>MISSING_PUBLIC_KEY - publicKey is not provided</p>
+     * <p>INVALID_RSA_PUBLIC_KEY - publicKey is not as per specs</p>
+     * <p>INVALID_DATA - some data is still invalid</p>
+     * */
+    public void register(String partnerID, String publicKey, IResponseHandler responseHandler)
+
+```
+
+**3.Terminate Partner Session:** 
+
+```java
+    //Sample code
+    Partner partner = new Partner(context);
+	partner.terminatePartnerSession(partnerID, IResponseHandler);
+    
+	/**
+     * Terminate the partner session with the specified partnerID
+     *
+     * @param partnerID       Unique Identifier of the Partner
+     * @param responseHandler Callback handler to manage SDK async response
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *   "id ":"ekstep",
+     *   "ver ":"1.0 ",
+     *   "ts ":"2016-03-28T15:25:49+05:30 ",
+     *   "params ":{
+     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *      "status ":"successful",
+     *      "err ":" ",
+     *      "errmsg ":" "
+     *   }
+     * }
+     * </pre>
+     * <p>
+     * In case of a failed response, response.getError() could return one
+     * of the following:
+     * <p>
+     * UNREGISTERED_PARTNER - partnerID is not registered
+     */
+    public void terminatePartnerSession(String partnerID, IResponseHandler responseHandler)
+
+   ```
+**4. Create Profile:**
+
+```java
+    //Sample code
+        Profile profile=new Profile("Name","Avatar","en");
+        profile.setStandard(5);
+        profile.setGender("Male");
+        profile.setAge(10);
+		
+        UserProfile userProfile=new UserProfile(context);
+        userProfile.createUserProfile(profile, IResponseHandler);
+
+    /**
+     * Create a new user with the specified {@link Profile}.
+     *
+     * @param profile         {@link Profile} Pass the profile object
+     * @param responseHandler {@link IResponseHandler} Handler to receive the response of the createUserProfile action.
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *    "id ":"ekstep",
+     *    "ver ":"1.0 ",
+     *    "ts ":"2016-03-28T15:25:49+05:30 ",
+     *    "params ":{
+     *        "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *        "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *        "status ":"successful",
+     *        "err ":" ",
+     *        "errmsg ":" "
+     *    },
+     *    "result":{}
+     * }
+     * </pre>
+     *
+     * */
+    public void createUserProfile(Profile profile, IResponseHandler responseHandler)
+
+```
+
+**5. Set Current User:**
+
+   ```java
+
+    //Sample code
+    UserProfile userProfile=new UserProfile(context);
+    userProfile.setCurrentUser(UID, IResponseHandler) //This UID will get it from CreateUserProfile response data...
+
+    /**
+     * Set the current(active) user with the specified user id.
+     *
+     * @param uid             Unique identifier of the user
+     * @param responseHandler {@link IResponseHandler} Handler to receive the response of the setCurrentUser action.
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *    "id ":"ekstep",
+     *    "ver ":"1.0 ",
+     *    "ts ":"2016-03-28T15:25:49+05:30 ",
+     *    "params ":{
+     *        "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *        "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *        "status ":"successful",
+     *        "err ":" ",
+     *        "errmsg ":" "
+     *    },
+     *    "result":{}
+     * }
+     * </pre>
+     *
+     * */
+    public void setCurrentUser(String uid, IResponseHandler responseHandler)
+
+```
+
+**6. Start Partner Session:**
+
+```java
+
+    //Sample code
+    Partner partner = new Partner(context);
+	partner.startPartnerSession(partnerID, IResponseHandler);
+   
+    /**
+     * Start the partner session with the specified partnerID
+     *
+     * @param partnerID       Unique Identifier of the Partner
+     * @param responseHandler Callback handler to manage SDK async response
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *   "id ":"ekstep",
+     *   "ver ":"1.0 ",
+     *   "ts ":"2016-03-28T15:25:49+05:30 ",
+     *   "params ":{
+     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *      "status ":"successful",
+     *      "err ":" ",
+     *      "errmsg ":" "
+     *   }
+     * }
+     * </pre>
+     * <p>
+     * <p>In case of a failed response, response.getError() could return one of the following:
+     * <p>UNREGISTERED_PARTNER - partnerID is not registered</p>
+     * */
+    public void startPartnerSession(String partnerID, IResponseHandler responseHandler)
+
+```
+
+**7. Send Partner Data to Genie Services:**
+
+```java
+
+    //Sample code
+	Map<String,Object> partnerData = new HashMap<>();
+	partnerData.put("userId", UID); //Child user id generated by Genie Services...
+	
+	partnerData.put("child_name", "TestUser");
+    partnerData.put("father_name","Gupta");
+    partnerData.put("_class", 5);
+    partnerData.put("sex", "Male");
+    partnerData.put("dob", "31-12-1998");
+    partnerData.put("district", "Bangalore-urban");
+    partnerData.put("block","Bangalore");
+    partnerData.put("clust","Bommanahalli");
+    partnerData.put("school_name", "Govt school");
+    partnerData.put("school_code", "123");
+
+    Partner partner = new Partner(context);
+    partner.sendData(partnerID, partnerData, IResponseHandler);
+   
+   
+     /**
+     * Send partner data to Genie Services with the specified arguments data. This api will encrypt the partnerData with the publicKey given earlier during registration.
+     *
+     * @param partnerID       Unique Identifier of the Partner
+     * @param partnerData     A Map representation of the data which the Partner wants to send
+     * @param responseHandler Callback handler to manage SDK async response
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON with the encrypted data:
+     * <pre>
+     * {
+     *   "id ":"ekstep",
+     *   "ver ":"1.0 ",
+     *   "ts ":"2016-03-28T15:25:49+05:30 ",
+     *   "params ":{
+     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *      "status ":"successful",
+     *      "err ":" ",
+     *      "errmsg ":" "
+     *   }
+     *   "result":{
+     *       "encrypted_data":"..."
+     *   }
+     * }
+     * </pre>
+     * <p>
+     * In case of a failed response, response.getError() could return one
+     * of the following:
+     * <p>UNREGISTERED_PARTNER - partnerID is not registered</p>
+     * <p>ENCRYPTION_FAILURE   - Genie Services could not encrypt data</p>
+     */
+    public void sendData(String partnerID, Map<String, Object> partnerData, IResponseHandler responseHandler)
+
+```
+
+**8. Send Telemetry Data to Genie services**
+
+   ```java
+
+	String event = "{
+	  "eid": "OE_END", // unique event ID
+	  "ets": 1442816723,
+	  "ver": "2.0",
+	  "gdata": {
+		 "id": "lit.scrnr.kan.android",
+		 "ver": "1.0"
+	  },
+	  "sid": "de305d54-75b4-431b-adb2-eb6b9e546013",
+	  "uid": "123e4567-e89b-12d3-a456-426655440000",
+	  "did": "ff305d54-85b4-341b-da2f-eb6b9e5460fa",
+	  "edata": {
+		 "eks":{
+			"length": 1234567 // length of the game session in seconds
+		 }
+	  }
+	}";
+
+    //Sample code
+    Telemetry telemetry = new Telemetry(context);
+    telemetry.send("TELEMETRY_EVENTS", IResponseHandler);
+
+ 
+   /**
+     * Send a telemetry event to genie-services
+     *
+     * @param event           {@link String} The telemetry event will be a json string.
+     * @param responseHandler {@link IResponseHandler} This is the callback. The class needs to be defined in client  handling both success and failure scenario
+     * <p>
+     * <p> The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *   "id ":"ekstep.telemetry ",
+     *   "ver ":"1.0 ",
+     *   "ts ":"2016-03-28T15:25:49+05:30 ",
+     *    "params ":{
+     *       "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *       "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *       "status ":"successful",
+     *       "err ":" ",
+     *      "errmsg ":""
+     *    }
+     * }
+     * </pre>
+     */
+   public void send(String event, IResponseHandler responseHandler);	
+
+```
+
+### Sample Source code:
+The minimum requirements for Android Studio are:</h5><br>
 <b>Windows</b><br>
 1. Microsoft Windows  10/8/7/Vista/2003 (32 or 64-bit)<br>
 2.Java Development Kit (JDK) 7<br>
@@ -56,16 +397,16 @@ In Generic Partner App, there is  one configuration file(config.json) where Part
 1.Open Android Studio<br>
 
 2.Select File option(from Top left corner) then select Open.. Option<br>
-Then select path of source code( e.g. C:\Generic-Scripts-PUBLIC-master)<br>
+Then select path of source code( e.g. E:\EkStep-Partner-App-master)<br>
 
 3.Left SIDE-BAR there is option project click on Project<br>
- You will see Generic-Scripts-PUBLIC-master(Project-name)<br>
+ You will see EkStep-Partner-App-master(Project-name)<br>
 
-4.Click on Generic-Scripts-PUBLIC-master ->app->src->main->assets->config.json<br>
-
+4.Click on EkStep-Partner-App-master ->app->src->main->assets->config.json<br>
 
 5.Open Config.json file<br>
-  Change in this file according to your requirements.<br>
+   a. Configuration file(config.json) where Partner can define their name and own set of rules like number of fields with     description with their data types.<br>
+   b. Change in this file according to your requirements.<br>
 
 
 </b>
@@ -366,3 +707,14 @@ Enjoy :)<br>
 	
  8. To exit the app(exitApp())<br>
 
+### How to use Genie service SDK:
+https://community.ekstep.in/developer-knowledgebase/70-getting-started-with-genie-service-sdk
+
+### PARTNER App sample source code:
+https://github.com/ekstep/EkStep-Partner-App
+
+### PARTNER App sample Implementation:
+https://github.com/ekstep/Common-Design/wiki/PARTNER-SDK-IMPLEMENTATION
+
+### Telemtry V2 documentation:
+https://github.com/ekstep/Common-Design/wiki/Telemetry-V2
