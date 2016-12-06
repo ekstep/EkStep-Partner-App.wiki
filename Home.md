@@ -153,7 +153,20 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      *        "err ":" ",
      *        "errmsg ":" "
      *    },
-     *    "result":{}
+     *    "result":{
+            "profile":{
+                "age ":-1,
+                "avatar ":"@drawable/ic_avatar1 ",
+                "createdAt ":"Oct 12, 2016 10:54:26 PM ",
+                "day ":-1,
+                "handle ":"Ninja94 ",
+                "isGroupUser ":false,
+                "language ":"en ",
+                "month ":-1,
+                "standard ":-1,
+                "uid ":"d840cfc3-4638-4b0e-8032-56e9bc0fc77e "
+             }
+           }
      * }
      * </pre>
      *
@@ -190,7 +203,20 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      *        "err ":" ",
      *        "errmsg ":" "
      *    },
-     *    "result":{}
+     *    "result":{
+            "profile":{
+                "age ":-1,
+                "avatar ":"@drawable/ic_avatar1 ",
+                "createdAt ":"Oct 12, 2016 10:54:26 PM ",
+                "day ":-1,
+                "handle ":"Ninja94 ",
+                "isGroupUser ":false,
+                "language ":"en ",
+                "month ":-1,
+                "standard ":-1,
+                "uid ":"d840cfc3-4638-4b0e-8032-56e9bc0fc77e "
+             }
+           }
      * }
      * </pre>
      *
@@ -349,6 +375,19 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
+**9. Launch Genie App:**
+
+   ```java
+private void launchGenieApp(Context context){
+       PackageManager manager =context.getPackageManager();
+        try {
+            Intent intent = manager.getLaunchIntentForPackage("org.ekstep.genieservices");
+            intent.addCategory(Intent.CATEGORY_LAUNCHER);
+            context.startActivity(intent);
+        } catch (Exception e) {}
+ }
+
+```
 ### Sample Source code:
 The minimum requirements for Android Studio are:</h5><br>
 <b>Windows</b><br>
