@@ -776,10 +776,13 @@ Enjoy :)<br>
 
     vii. Send partner data to Genie services<br>
          partner.sendData(UID,partnerData,partnerDataResponseHandler);<br>
-	viii. To end OE_EVENT (generateOEEndEvent() )<br>
- 8.End the partner session<br>
-      partner.terminatePartnerSession(Util.partnerId, endSessionResponseHandler)<br>	
- 9. To exit the app(exitApp())<br>
+
+    viii. To end OE_EVENT (generateOEEndEvent())<br> 
+
+    ix.End the partner session<br>
+      partner.terminatePartnerSession(Util.partnerId, endSessionResponseHandler)<br>
+
+ 8. To exit the app(exitApp())<br>
 
 ### How to use Genie service SDK:
 https://community.ekstep.in/developer-knowledgebase/70-getting-started-with-genie-service-sdk
