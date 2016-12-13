@@ -83,45 +83,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**3.Terminate Partner Session:** 
-
-```java
-    //Sample code
-    Partner partner = new Partner(context);
-	partner.terminatePartnerSession(partnerID, IResponseHandler);
-    
-	/**
-     * Terminate the partner session with the specified partnerID
-     *
-     * @param partnerID       Unique Identifier of the Partner
-     * @param responseHandler Callback handler to manage SDK async response
-     * <p>
-     * <p>
-     * The response data will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *   "id ":"ekstep",
-     *   "ver ":"1.0 ",
-     *   "ts ":"2016-03-28T15:25:49+05:30 ",
-     *   "params ":{
-     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *      "status ":"successful",
-     *      "err ":" ",
-     *      "errmsg ":" "
-     *   }
-     * }
-     * </pre>
-     * <p>
-     * In case of a failed response, response.getError() could return one
-     * of the following:
-     * <p>
-     * UNREGISTERED_PARTNER - partnerID is not registered
-     */
-    public void terminatePartnerSession(String partnerID, IResponseHandler responseHandler)
-
-   ```
-**4. Create Profile:**
+**3. Create Profile:**
 
 ```java
     //Sample code
@@ -175,7 +137,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**5. Set Current User:**
+**4. Set Current User:**
 
    ```java
 
@@ -225,7 +187,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**6. Start Partner Session:**
+**5. Start Partner Session:**
 
 ```java
 
@@ -263,7 +225,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**7. Send Partner Data to Genie Services:**
+**6. Send Partner Data to Genie Services:**
 
 ```java
 
@@ -322,7 +284,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**8. Send Telemetry Data to Genie services**
+**7. Send Telemetry Data to Genie services**
 
    ```java
 
@@ -374,14 +336,16 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
    public void send(String event, IResponseHandler responseHandler);	
 
 ```
-**9.Terminate the partner session:**
+**8.Terminate Partner Session:** 
 
- ```java
- /**
-     * Terminate the partner session with specified gameID, gameVersion, partnerID and responseHandler.
+```java
+    //Sample code
+    Partner partner = new Partner(context);
+    partner.terminatePartnerSession(partnerID, IResponseHandler);
+    
+	/**
+     * Terminate the partner session with the specified partnerID
      *
-     * @param gameID          Unique Identifier of the Partner Game
-     * @param gameVersion     Version of the Game
      * @param partnerID       Unique Identifier of the Partner
      * @param responseHandler Callback handler to manage SDK async response
      * <p>
@@ -402,16 +366,15 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      * }
      * </pre>
      * <p>
-     * <p>
      * In case of a failed response, response.getError() could return one
      * of the following:
      * <p>
      * UNREGISTERED_PARTNER - partnerID is not registered
      */
-    public void terminatePartnerSession(String gameID, String gameVersion,
-                                        String partnerID, IResponseHandler responseHandler)
-```
-**10. Launch Genie App:**
+    public void terminatePartnerSession(String partnerID, IResponseHandler responseHandler)
+
+   ```
+**9. Launch Genie App:**
 
    ```java
 private void launchGenieApp(Context context){
