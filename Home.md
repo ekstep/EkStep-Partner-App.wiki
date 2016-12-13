@@ -374,8 +374,44 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
    public void send(String event, IResponseHandler responseHandler);	
 
 ```
+**9.Terminate the partner session:**
 
-**9. Launch Genie App:**
+ ```java
+ /**
+     * Terminate the partner session with specified gameID, gameVersion, partnerID and responseHandler.
+     *
+     * @param gameID          Unique Identifier of the Partner Game
+     * @param gameVersion     Version of the Game
+     * @param partnerID       Unique Identifier of the Partner
+     * @param responseHandler Callback handler to manage SDK async response
+     * <p>
+     * <p>
+     * The response data will be a Map representation of the following JSON string:
+     * <pre>
+     * {
+     *   "id ":"ekstep",
+     *   "ver ":"1.0 ",
+     *   "ts ":"2016-03-28T15:25:49+05:30 ",
+     *   "params ":{
+     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
+     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
+     *      "status ":"successful",
+     *      "err ":" ",
+     *      "errmsg ":" "
+     *   }
+     * }
+     * </pre>
+     * <p>
+     * <p>
+     * In case of a failed response, response.getError() could return one
+     * of the following:
+     * <p>
+     * UNREGISTERED_PARTNER - partnerID is not registered
+     */
+    public void terminatePartnerSession(String gameID, String gameVersion,
+                                        String partnerID, IResponseHandler responseHandler)
+```
+**10. Launch Genie App:**
 
    ```java
 private void launchGenieApp(Context context){
@@ -741,8 +777,9 @@ Enjoy :)<br>
     vii. Send partner data to Genie services<br>
          partner.sendData(UID,partnerData,partnerDataResponseHandler);<br>
 	viii. To end OE_EVENT (generateOEEndEvent() )<br>
-	
- 8. To exit the app(exitApp())<br>
+ 8.End the partner session<br>
+      partner.terminatePartnerSession(Util.partnerId, endSessionResponseHandler)<br>	
+ 9. To exit the app(exitApp())<br>
 
 ### How to use Genie service SDK:
 https://community.ekstep.in/developer-knowledgebase/70-getting-started-with-genie-service-sdk
