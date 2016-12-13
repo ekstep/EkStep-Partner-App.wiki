@@ -4,7 +4,7 @@ Generic Partner App is a distribution of data between Ekstep(Genie) and it's par
 
 Generic Partner App will launch from Genie App and the Partner Apps to register, manage sessions and send partner data to Genie via Genie-Service SDK. After completion of all the process then the Partner app should launch a Genie App.
 
-Generic Partner App will register one time after successful registration. It could be start session and send partner data to Genie Services.
+Generic Partner App will register one time after successful registration, it could be start session and send partner data to Genie Services.
 
 
 ### Genie Service Usage:
