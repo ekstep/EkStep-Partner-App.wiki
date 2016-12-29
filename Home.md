@@ -414,6 +414,19 @@ private void launchGenieApp(Context context){
  }
 
 ```
+
+### Steps to Generate RSA public and private keys:
+
+1. Download openssl from this link:   http://www.indyproject.org/Sockets/fpc/OpenSSLforWin64.en.aspx
+2. Extract the downloaded folder and click on "openssl.exe" then it will open cmd prompt.(Right click and Run as a Administrator)
+3. To generate an RSA Private key pair use: (Type below cmd in the cmd prompt)
+     genrsa -out rsa_1024_priv.pem 1024
+4. This private key file "rsa_1024_priv.pem" will be generated on your extracted folder.
+5. To generate the Public Key in PEM format use:(Type below cmd in the cmd prompt)
+     rsa -pubout -in rsa_1024_priv.pem -out rsa_1024_pub.pem
+6. This public key file "rsa_1024_pub.pem" will be generated on your extracted folder.
+
+
 ### Sample Source code:
 The minimum requirements for Android Studio are:</h5><br>
 <b>Windows</b><br>
