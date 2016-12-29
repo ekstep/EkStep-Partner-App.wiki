@@ -187,6 +187,20 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
+**Finish UserProfile service**
+```java
+//Sample code
+    UserProfile userProfile=new UserProfile(context);
+    userProfile.finish();
+/**
+Clears the connection with the genie service for user profile service. It must be invoked when the service is no longer required, but after the service has responded back with all the requests. So depending on the need, it might be either called in 
+    * 'onDestroy' of the activity(if service finishes before the activity) 
+    * 'onSuccess' & 'onFailure' of the responseHandler (if there is one request, for multiple request you need to handle it appropriately).
+**/
+public void finish()
+
+```
+
 **5. Start Partner Session:**
 
 ```java
@@ -372,6 +386,19 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      * UNREGISTERED_PARTNER - partnerID is not registered
      */
     public void terminatePartnerSession(String partnerID, IResponseHandler responseHandler)
+
+   ```
+**Finish Partner service**
+   ```java
+ //Sample code
+    Partner partner = new Partner(context);
+    partner.finish();
+/**
+Clears the connection with the genie service for partner service. It must be invoked when the service is no longer required, but after the service has responded back with all the requests. So depending on the need, it might be either called in 
+    * 'onDestroy' of the activity(if service finishes before the activity) 
+    * 'onSuccess' & 'onFailure' of the responseHandler (if there is one request, for multiple request you need to handle it appropriately).
+**/
+public void finish()
 
    ```
 **9. Launch Genie App:**
