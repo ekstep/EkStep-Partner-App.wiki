@@ -14,12 +14,12 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 ```java
 	buildscript {
 		repositories {
-			maven { url "https://api.ekstep.in/downloads/content/repositories/releases" }
+			maven { url "https://platform.ekstep.in/downloads/content/repositories/releases" }
 		}
 	}
     
 	repositories {
-		maven { url "https://api.ekstep.in/downloads/content/repositories/releases" }
+		maven { url "https://platform.ekstep.in/downloads/content/repositories/releases" }
 	}
 
 	dependencies {
