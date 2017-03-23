@@ -57,21 +57,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      * @param responseHandler {@link IResponseHandler} Handler to receive response data
      * <p>
      * <p>
-     * The response data will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *   "id ":"ekstep",
-     *   "ver ":"1.0 ",
-     *   "ts ":"2016-03-28T15:25:49+05:30 ",
-     *   "params ":{
-     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *      "status ":"successful",
-     *      "err ":" ",
-     *      "errmsg ":" "
-     *   }
-     * }
-     * </pre>
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
      * <p>
      * <p>In case of a failed response, response.getError() could return one of the following:
      * <p>MISSING_PARTNER_ID - partnerID is not provided</p>
@@ -83,7 +69,31 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**3. Create Profile:**
+**3. Start Partner Session:**
+
+```java
+
+    //Sample code
+    Partner partner = new Partner(context);
+	partner.startPartnerSession(partnerID, IResponseHandler);
+   
+    /**
+     * Start the partner session with the specified partnerID
+     *
+     * @param partnerID       Unique Identifier of the Partner
+     * @param responseHandler Callback handler to manage SDK async response
+     * <p>
+     * <p>
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
+     * <p>
+     * <p>In case of a failed response, response.getError() could return one of the following:
+     * <p>UNREGISTERED_PARTNER - partnerID is not registered</p>
+     * */
+    public void startPartnerSession(String partnerID, IResponseHandler responseHandler)
+
+```
+
+**4. Create Profile:**
 
 ```java
     //Sample code
@@ -102,33 +112,19 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      * @param responseHandler {@link IResponseHandler} Handler to receive the response of the createUserProfile action.
      * <p>
      * <p>
-     * The response data will be a Map representation of the following JSON string:
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful and response.getResult() will be a Map representation of the following JSON string:
      * <pre>
      * {
-     *    "id ":"ekstep",
-     *    "ver ":"1.0 ",
-     *    "ts ":"2016-03-28T15:25:49+05:30 ",
-     *    "params ":{
-     *        "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *        "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *        "status ":"successful",
-     *        "err ":" ",
-     *        "errmsg ":" "
-     *    },
-     *    "result":{
-            "profile":{
-                "age ":-1,
-                "avatar ":"@drawable/ic_avatar1 ",
-                "createdAt ":"Oct 12, 2016 10:54:26 PM ",
-                "day ":-1,
-                "handle ":"Ninja94 ",
-                "isGroupUser ":false,
-                "language ":"en ",
-                "month ":-1,
-                "standard ":-1,
-                "uid ":"d840cfc3-4638-4b0e-8032-56e9bc0fc77e "
-             }
-           }
+            "age ":-1,
+            "avatar ":"@drawable/ic_avatar1 ",
+            "createdAt ":"Oct 12, 2016 10:54:26 PM ",
+            "day ":-1,
+            "handle ":"Ninja94 ",
+            "isGroupUser ":false,
+            "language ":"en ",
+            "month ":-1,
+            "standard ":-1,
+            "uid ":"d840cfc3-4638-4b0e-8032-56e9bc0fc77e "
      * }
      * </pre>
      *
@@ -137,7 +133,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 
 ```
 
-**4. Set Current User:**
+**5. Set Current User:**
 
    ```java
 
@@ -152,35 +148,7 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
      * @param responseHandler {@link IResponseHandler} Handler to receive the response of the setCurrentUser action.
      * <p>
      * <p>
-     * The response data will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *    "id ":"ekstep",
-     *    "ver ":"1.0 ",
-     *    "ts ":"2016-03-28T15:25:49+05:30 ",
-     *    "params ":{
-     *        "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *        "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *        "status ":"successful",
-     *        "err ":" ",
-     *        "errmsg ":" "
-     *    },
-     *    "result":{
-            "profile":{
-                "age ":-1,
-                "avatar ":"@drawable/ic_avatar1 ",
-                "createdAt ":"Oct 12, 2016 10:54:26 PM ",
-                "day ":-1,
-                "handle ":"Ninja94 ",
-                "isGroupUser ":false,
-                "language ":"en ",
-                "month ":-1,
-                "standard ":-1,
-                "uid ":"d840cfc3-4638-4b0e-8032-56e9bc0fc77e "
-             }
-           }
-     * }
-     * </pre>
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
      *
      * */
     public void setCurrentUser(String uid, IResponseHandler responseHandler)
@@ -198,44 +166,6 @@ Clears the connection with the genie service for user profile service. It must b
     * 'onSuccess' & 'onFailure' of the responseHandler (if there is one request, for multiple request you need to handle it appropriately).
 **/
 public void finish()
-
-```
-
-**5. Start Partner Session:**
-
-```java
-
-    //Sample code
-    Partner partner = new Partner(context);
-	partner.startPartnerSession(partnerID, IResponseHandler);
-   
-    /**
-     * Start the partner session with the specified partnerID
-     *
-     * @param partnerID       Unique Identifier of the Partner
-     * @param responseHandler Callback handler to manage SDK async response
-     * <p>
-     * <p>
-     * The response data will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *   "id ":"ekstep",
-     *   "ver ":"1.0 ",
-     *   "ts ":"2016-03-28T15:25:49+05:30 ",
-     *   "params ":{
-     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *      "status ":"successful",
-     *      "err ":" ",
-     *      "errmsg ":" "
-     *   }
-     * }
-     * </pre>
-     * <p>
-     * <p>In case of a failed response, response.getError() could return one of the following:
-     * <p>UNREGISTERED_PARTNER - partnerID is not registered</p>
-     * */
-    public void startPartnerSession(String partnerID, IResponseHandler responseHandler)
 
 ```
 
@@ -270,22 +200,10 @@ public void finish()
      * @param responseHandler Callback handler to manage SDK async response
      * <p>
      * <p>
-     * The response data will be a Map representation of the following JSON with the encrypted data:
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful and response.getResult() will be a Map representation of the following JSON string:
      * <pre>
      * {
-     *   "id ":"ekstep",
-     *   "ver ":"1.0 ",
-     *   "ts ":"2016-03-28T15:25:49+05:30 ",
-     *   "params ":{
-     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *      "status ":"successful",
-     *      "err ":" ",
-     *      "errmsg ":" "
-     *   }
-     *   "result":{
-     *       "encrypted_data":"..."
-     *   }
+     *     "encrypted_data":"..."
      * }
      * </pre>
      * <p>
@@ -331,21 +249,7 @@ public void finish()
      * @param event           {@link String} The telemetry event will be a json string.
      * @param responseHandler {@link IResponseHandler} This is the callback. The class needs to be defined in client  handling both success and failure scenario
      * <p>
-     * <p> The response data will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *   "id ":"ekstep.telemetry ",
-     *   "ver ":"1.0 ",
-     *   "ts ":"2016-03-28T15:25:49+05:30 ",
-     *    "params ":{
-     *       "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *       "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *       "status ":"successful",
-     *       "err ":" ",
-     *      "errmsg ":""
-     *    }
-     * }
-     * </pre>
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
      */
    public void send(String event, IResponseHandler responseHandler);	
 
@@ -364,21 +268,7 @@ public void finish()
      * @param responseHandler Callback handler to manage SDK async response
      * <p>
      * <p>
-     * The response data will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *   "id ":"ekstep",
-     *   "ver ":"1.0 ",
-     *   "ts ":"2016-03-28T15:25:49+05:30 ",
-     *   "params ":{
-     *      "resmsgid ":"ff3f6feee246c13d44558623c3b426d4aefb9343 ",
-     *      "msgid ":"3BE38CAFADC951C3E87D2BE0FDD06144507BB8912 ",
-     *      "status ":"successful",
-     *      "err ":" ",
-     *      "errmsg ":" "
-     *   }
-     * }
-     * </pre>
+     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
      * <p>
      * In case of a failed response, response.getError() could return one
      * of the following:
