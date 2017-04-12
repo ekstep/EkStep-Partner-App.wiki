@@ -23,8 +23,8 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 	}
 
 	dependencies {
-		compile "org.ekstep.genieservices:sdks:1.0.+@aar"
-		compile "org.ekstep.genieservices:aidls:1.0.+@aar"
+		compile "org.ekstep.genieservices:sdks:1.5.+@aar"
+		compile "org.ekstep.genieservices:aidls:1.5.+@aar"
 	}
 ```
 **2. Register Partner:**
