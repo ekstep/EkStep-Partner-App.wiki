@@ -293,12 +293,62 @@ public void finish()
    ```
 **9. Launch Genie App:**
 
-   ```java
+While launching Genie partner app can send partner related information so that Genie will show partner specific content
+
+Partner app can send following information
+
+**1. Audience**
+
+Audience can be of 2 types
+
+ * learner
+ * instructor 
+
+**2. Channel**
+
+ Contact Ekstep team to get details about the channel
+
+**3. Language**
+
+The type of language partner want in Genie.The partner will have to send ISO 639 language code.Currently Genie supports English(en),Hindi(hi),Telegu(te),Marathi(mr),Tamil(ta).
+
+**4. Mode**
+
+Mode can be **soft** or **hard**
+
+If the mode is set to soft then partner can see its channel specific content along with other channel contents and if mode is set to hard then partner can only its channel specific contents.
+
+**5. Program Tag**
+
+If partners want to create a program tag to keep track of their events then they can send a program tag and Genie will tag all the events with the provide tag.
+
+Partner will have to provide following info to Genie to create a Program tag
+
+* Name
+* Description
+* Start  Date
+* End Date
+ 
+**Sample usage**
+```java
 private void launchGenieApp(Context context){
        PackageManager manager =context.getPackageManager();
         try {
             Intent intent = manager.getLaunchIntentForPackage("org.ekstep.genieservices");
             intent.addCategory(Intent.CATEGORY_LAUNCHER);
+
+            intent.putExtra("audience","learner");
+            intent.putExtra("channel","AP_1");
+
+            HashMap<String,String> programTag=new HashMap<>();
+            programTag.put("name","SampleTagName");
+            programTag.put("desc","SampleTagDesc");
+            programTag.put("startDate","2017-05-16");
+            programTag.put("endDate","2017-05-26");
+
+            intent.putExtra("program_tag",programTag);
+            intent.putExtra("language","hi");
+            intent.putExtra("mode","hard");
             context.startActivity(intent);
         } catch (Exception e) {}
  }
