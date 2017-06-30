@@ -23,200 +23,170 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 	}
 
 	dependencies {
-		compile "org.ekstep.genieservices:sdks:1.5.+@aar"
-		compile "org.ekstep.genieservices:aidls:1.5.+@aar"
+	    compile 'org.ekstep.genieservices:commons:0.1.231'
+        compile 'org.ekstep.genieservices:genie-integration:0.1.231'
 	}
 ```
-**2. Register Partner:**
+**2. Initiaiize Genie SDK:**
+    Initiailize the Genie SDK in Application class before using any Genie API. 
+
+```java
+public class PartnerApps extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        GenieSDK.init(this, "org.ekstep.genie");
+    }
+}
+```
+
+**3. Register Partner:**
     Partner App will register only once. After successful registration it could be start session and send partner data to Genie Services
 ```java
     //Sample code
-    Partner partner = new Partner(context);
-	partner.register(partnerID, PublicKey, IResponseHandler);
+    PartnerData partnerData = new PartnerData(null, null, PARTNER_ID, null, PARTNER_PUBLIC_KEY);
+    PartnerService partnerService = GenieSDK.getGenieSDK().getPartnerService();
+    partnerService.register(partnerData, responseHandler);
    
     /**
-     * Register a partner with the specified partnerID and  publicKey
-     *
-     * @param partnerID       Unique Identifier of the Partner
-     * @param publicKey       Provide an appropriate RSA Public Key as a String in PEM format
-     *                        with the delimiter.
-     *                        <p>Example:</p>
-     *                        <p/>
-     *                        <p>-----BEGIN PUBLIC KEY-----
-     *                        MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDGdo5VYOK9cTrQQ+ajOxfHMgg/
-     *                        TDX77o/eVTUjcErLLYKBQ6qb8t/jCCuRNexIexRBldk4gC9STyuVWN8x2xkSildf
-     *                        Nch3KUTvwgJx1n2y/03tIHkimOxEONCg3rWPdiWx7nLdW4TuHbwZTZmMdhLjM4lI
-     *                        OSyoyYpX/JmDnxjq4QIDAQAB
-     *                        -----END PUBLIC KEY-----</p>
-     *                        <p/>
-     *                        <p>To generate an RSA Private key pair use,</p>
-     *                        <pre>openssl genrsa -out rsa_1024_priv.pem 1024</pre>
-     *                        <p>To generate the Public Key in PEM format use,</p>
-     *                        <pre>openssl rsa -pubout -in rsa_1024_priv.pem -out rsa_1024_pub.pem</pre>
-     *                        <p/>
-     * @param responseHandler {@link IResponseHandler} Handler to receive response data
+     * This api is used to register a partner with the specified partnerID and publicKey in PartnerData
      * <p>
+     * <p>On successful registering the partner, the response will return status as TRUE and with "successful" message.
      * <p>
-     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
-     * <p>
-     * <p>In case of a failed response, response.getError() could return one of the following:
+     * <p>On failing to register the partner, the response will return status as FALSE and the errors could be one of the following:
      * <p>MISSING_PARTNER_ID - partnerID is not provided</p>
      * <p>MISSING_PUBLIC_KEY - publicKey is not provided</p>
      * <p>INVALID_RSA_PUBLIC_KEY - publicKey is not as per specs</p>
      * <p>INVALID_DATA - some data is still invalid</p>
-     * */
-    public void register(String partnerID, String publicKey, IResponseHandler responseHandler)
+     *
+     * @param partnerData
+     * @param responseHandler
+     */
+    public void registerPartner(PartnerData partnerData, IResponseHandler<Void> responseHandler) 
 
 ```
 
-**3. Start Partner Session:**
+**4. Start Partner Session:**
 
 ```java
 
     //Sample code
-    Partner partner = new Partner(context);
-	partner.startPartnerSession(partnerID, IResponseHandler);
+    PartnerData partnerData = new PartnerData(null, null, PARTNER_ID, null, PARTNER_PUBLIC_KEY);
+    PartnerService partnerService = GenieSDK.getGenieSDK().getPartnerService();
+	partnerService.startPartnerSession(partnerData, IResponseHandler);
+	
    
     /**
-     * Start the partner session with the specified partnerID
+     * This api is used to start the Partner Session with the specified partnerID in PartnerData.
+     * <p>
+     * <p>On successful starting the session, the response will have status as TRUE and message as "successful".
+     * <p>
+     * <p>
+     * <p>On failing to start the session, the response will have status as FALSE with the following error.
+     * <p>UNREGISTERED_PARTNER - Session start failed! Partner: <partnerId> </p>
      *
-     * @param partnerID       Unique Identifier of the Partner
-     * @param responseHandler Callback handler to manage SDK async response
-     * <p>
-     * <p>
-     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
-     * <p>
-     * <p>In case of a failed response, response.getError() could return one of the following:
-     * <p>UNREGISTERED_PARTNER - partnerID is not registered</p>
-     * */
-    public void startPartnerSession(String partnerID, IResponseHandler responseHandler)
+     * @param partnerData
+     * @param responseHandler
+     */
+    public void startPartnerSession(PartnerData partnerData, IResponseHandler<Void> responseHandler)
 
 ```
 
-**4. Create Profile:**
+**5. Create Profile:**
 
 ```java
     //Sample code
-        Profile profile=new Profile("Name","Avatar","en");
-        profile.setStandard(5);
-        profile.setGender("Male");
-        profile.setAge(10);
-		
-        UserProfile userProfile=new UserProfile(context);
-        userProfile.createUserProfile(profile, IResponseHandler);
+    Profile profile=new Profile("Name","Avatar","en");
+    profile.setStandard(5);
+    profile.setGender("Male");
+    profile.setAge(10);
+	
+    UserService userService = GenieSDK.getGenieSDK().getUserService();
+    userService.createUserProfile(profile, IResponseHandler);
 
     /**
-     * Create a new user with the specified {@link Profile}.
-     *
-     * @param profile         {@link Profile} Pass the profile object
-     * @param responseHandler {@link IResponseHandler} Handler to receive the response of the createUserProfile action.
+     * This api is used to create a new user with specific {@link Profile}.
      * <p>
+     * <p>On Successful creation of new profile, the response will return status as TRUE and with successful message
      * <p>
-     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful and response.getResult() will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-            "age ":-1,
-            "avatar ":"@drawable/ic_avatar1 ",
-            "createdAt ":"Oct 12, 2016 10:54:26 PM ",
-            "day ":-1,
-            "handle ":"Ninja94 ",
-            "isGroupUser ":false,
-            "language ":"en ",
-            "month ":-1,
-            "standard ":-1,
-            "uid ":"d840cfc3-4638-4b0e-8032-56e9bc0fc77e "
-     * }
-     * </pre>
+     * <p>On failing to delete a user, the response will have status as FALSE with the following error:
+     * <p>FAILED - createProfile
      *
-     * */
-    public void createUserProfile(Profile profile, IResponseHandler responseHandler)
+     * @param profile         - {@link Profile}
+     * @param responseHandler - {@link IResponseHandler<Map>}
+     */
+    public void createUserProfile(Profile profile, IResponseHandler<Map> responseHandler) 
 
 ```
 
-**5. Set Current User:**
+**6. Set Current User:**
 
    ```java
 
     //Sample code
-    UserProfile userProfile=new UserProfile(context);
-    userProfile.setCurrentUser(UID, IResponseHandler) //This UID will get it from CreateUserProfile response data...
+    UserService userService = GenieSDK.getGenieSDK().getUserService();
+    userService.setUser(UID, IResponseHandler) //This UID will get it from CreateUserProfile response data...
 
     /**
-     * Set the current(active) user with the specified user id.
-     *
-     * @param uid             Unique identifier of the user
-     * @param responseHandler {@link IResponseHandler} Handler to receive the response of the setCurrentUser action.
+     * This api sets the specific uid passed to it as active current user.
      * <p>
      * <p>
-     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
+     * <p>On successful setting a user active, the response will return status as TRUE and with successful message
+     * <p>
+     * <p>On failing to set the uid to current user, the response will have status as FALSE with the following error:
+     * <p>INVALID_USER
      *
-     * */
-    public void setCurrentUser(String uid, IResponseHandler responseHandler)
+     * @param uid
+     * @param responseHandler - {@link IResponseHandler<Void>}
+     */
+    public void setUser(final String uid, IResponseHandler<Void> responseHandler)
 
 ```
 
-**Finish UserProfile service**
-```java
-//Sample code
-    UserProfile userProfile=new UserProfile(context);
-    userProfile.finish();
-/**
-Clears the connection with the genie service for user profile service. It must be invoked when the service is no longer required, but after the service has responded back with all the requests. So depending on the need, it might be either called in 
-    * 'onDestroy' of the activity(if service finishes before the activity) 
-    * 'onSuccess' & 'onFailure' of the responseHandler (if there is one request, for multiple request you need to handle it appropriately).
-**/
-public void finish()
-
-```
-
-**6. Send Partner Data to Genie Services:**
+**7. Send Partner Data to Genie Services:**
 
 ```java
 
     //Sample code
-	Map<String,Object> partnerData = new HashMap<>();
-	partnerData.put("userId", UID); //Child user id generated by Genie Services...
+	Map<String,Object> partnerDataMap = new HashMap<>();
+	partnerDataMap.put("userId", UID); //Child user id generated by Genie Services...
 	
-	partnerData.put("child_name", "TestUser");
-    partnerData.put("father_name","Gupta");
-    partnerData.put("_class", 5);
-    partnerData.put("sex", "Male");
-    partnerData.put("dob", "31-12-1998");
-    partnerData.put("district", "Bangalore-urban");
-    partnerData.put("block","Bangalore");
-    partnerData.put("clust","Bommanahalli");
-    partnerData.put("school_name", "Govt school");
-    partnerData.put("school_code", "123");
+	partnerDataMap.put("child_name", "TestUser");
+    partnerDataMap.put("father_name","Gupta");
+    partnerDataMap.put("_class", 5);
+    partnerDataMap.put("sex", "Male");
+    partnerDataMap.put("dob", "31-12-1998");
+    partnerDataMap.put("district", "Bangalore-urban");
+    partnerDataMap.put("block","Bangalore");
+    partnerDataMap.put("clust","Bommanahalli");
+    partnerDataMap.put("school_name", "Govt school");
+    partnerDataMap.put("school_code", "123");
 
-    Partner partner = new Partner(context);
-    partner.sendData(partnerID, partnerData, IResponseHandler);
+    JSONObject partnerJSONObject = new JSONObject(partnerDataMap);
+
+    PartnerData partnerData = new PartnerData(null, null, PARTNER_ID, partnerJSONObject.toString(),
+                PARTNER_PUBLIC_KEY)
+    PartnerService partnerService = GenieSDK.getGenieSDK().getPartnerService();
+	partnerService.sendPartnerData(partnerData, IResponseHandler);
    
    
      /**
-     * Send partner data to Genie Services with the specified arguments data. This api will encrypt the partnerData with the publicKey given earlier during registration.
+     * This api is used to send Partner data specified in PartnerData. This api will encrypt the partnerData with the publicKey given earlier during registration.
+     * <p>
+     * <p>On successful sending the data, the response will have status as TRUE and result can be fetched from the response.
+     * <p>
+     * <p>On failing to send data, the response will return status as FALSE and the errors could be one of the following:
+     * <p>UNREGISTERED_PARTNER - Sending data failed! Partner: <partnerId> </p>
+     * <p>ENCRYPTION_FAILURE - Encrypting data failed! Partner: <partnerId> </p>
      *
-     * @param partnerID       Unique Identifier of the Partner
-     * @param partnerData     A Map representation of the data which the Partner wants to send
-     * @param responseHandler Callback handler to manage SDK async response
-     * <p>
-     * <p>
-     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful and response.getResult() will be a Map representation of the following JSON string:
-     * <pre>
-     * {
-     *     "encrypted_data":"..."
-     * }
-     * </pre>
-     * <p>
-     * In case of a failed response, response.getError() could return one
-     * of the following:
-     * <p>UNREGISTERED_PARTNER - partnerID is not registered</p>
-     * <p>ENCRYPTION_FAILURE   - Genie Services could not encrypt data</p>
+     * @param partnerData
+     * @param responseHandler
      */
-    public void sendData(String partnerID, Map<String, Object> partnerData, IResponseHandler responseHandler)
+    public void sendData(final PartnerData partnerData, IResponseHandler<Map> responseHandler)
 
 ```
 
-**7. Send Telemetry Data to Genie services**
+**8. Send Telemetry Data to Genie services**
 
    ```java
 
@@ -239,8 +209,8 @@ public void finish()
 	}";
 
     //Sample code
-    Telemetry telemetry = new Telemetry(context);
-    telemetry.send("TELEMETRY_EVENTS", IResponseHandler);
+    TelemetryService telemetryService = GenieSDK.getGenieSDK().getTelemetryService();
+    telemetryService.saveTelemetryEvent(event, IResponseHandler);
 
  
    /**
@@ -251,74 +221,60 @@ public void finish()
      * <p>
      * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
      */
-   public void send(String event, IResponseHandler responseHandler);	
+   public void saveTelemetryEvent(String event, IResponseHandler responseHandler);	
 
 ```
-**8.Terminate Partner Session:** 
+**9.Terminate Partner Session:** 
 
 ```java
     //Sample code
-    Partner partner = new Partner(context);
-    partner.terminatePartnerSession(partnerID, IResponseHandler);
+    PartnerData partnerData = new PartnerData(null, null, PARTNER_ID, null, PARTNER_PUBLIC_KEY);
+    PartnerService partnerService = GenieSDK.getGenieSDK().getPartnerService();
+	partnerService.endPartnerSession(partnerData, IResponseHandler);
     
 	/**
-     * Terminate the partner session with the specified partnerID
+     * This api is used to terminate the Partner Session with the specified partnerID.
+     * <p>
+     * <p>On successful terminating the session, the response will have status as TRUE and message as "successful"
+     * <p>
+     * <p>
+     * <p>On failing to start the session, the response will have status as FALSE with the following error.
+     * <p>UNREGISTERED_PARTNER - Session start failed! Partner: <partnerId> </
      *
-     * @param partnerID       Unique Identifier of the Partner
-     * @param responseHandler Callback handler to manage SDK async response
-     * <p>
-     * <p>
-     * <p> In case of a successful response onSuccess will be called, response.getStatus() will return successful.
-     * <p>
-     * In case of a failed response, response.getError() could return one
-     * of the following:
-     * <p>
-     * UNREGISTERED_PARTNER - partnerID is not registered
+     * @param partnerData
+     * @param responseHandler
      */
-    public void terminatePartnerSession(String partnerID, IResponseHandler responseHandler)
+    public void endPartnerSession(PartnerData partnerData, IResponseHandler<Void> responseHandler)
 
    ```
-**Finish Partner service**
-   ```java
- //Sample code
-    Partner partner = new Partner(context);
-    partner.finish();
-/**
-Clears the connection with the genie service for partner service. It must be invoked when the service is no longer required, but after the service has responded back with all the requests. So depending on the need, it might be either called in 
-    * 'onDestroy' of the activity(if service finishes before the activity) 
-    * 'onSuccess' & 'onFailure' of the responseHandler (if there is one request, for multiple request you need to handle it appropriately).
-**/
-public void finish()
 
-   ```
-**9. Launch Genie App:**
-
+**10. Launch Genie App:**
 While launching Genie partner app can send partner related information so that Genie will show partner specific content
 
 Partner app can send following information
 
-**1. Audience**
+*1. Audience*
 
 Audience can be of 2 types
 
  * learner
  * instructor 
 
-**2. Channel**
+*2. Channel*
 
  Contact Ekstep team to get details about the channel
 
-**3. Language**
+*3. Language*
 
 The type of language partner want in Genie.The partner will have to send ISO 639 language code.Currently Genie supports English(en),Hindi(hi),Telegu(te),Marathi(mr),Tamil(ta).
 
-**4. Mode**
+*4. Mode*
 
 Mode can be **soft** or **hard**
 
 If the mode is set to soft then partner can see its channel specific content along with other channel contents and if mode is set to hard then partner can only its channel specific contents.
 
-**5. Program Tag**
+*5. Program Tag*
 
 If partners want to create a program tag to keep track of their events then they can send a program tag and Genie will tag all the events with the provide tag.
 
@@ -329,16 +285,19 @@ Partner will have to provide following info to Genie to create a Program tag
 * Start  Date
 * End Date
  
-**Sample usage**
+*Sample usage*
+
 ```java
 private void launchGenieApp(Context context){
        PackageManager manager =context.getPackageManager();
         try {
             Intent intent = manager.getLaunchIntentForPackage("org.ekstep.genieservices");
             intent.addCategory(Intent.CATEGORY_LAUNCHER);
-
-            intent.putExtra("audience","learner");
-            intent.putExtra("channel","AP_1");
+            
+            String [] audienceArray = {"learner"};
+            String [] channelArray = {"AP_1"};
+            intent.putExtra("audience_array", audienceArray);
+            intent.putExtra("channel_array", channelArray);
 
             HashMap<String,String> programTag=new HashMap<>();
             programTag.put("name","SampleTagName");
