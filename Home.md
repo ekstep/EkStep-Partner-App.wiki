@@ -14,17 +14,16 @@ The Genie service sdk is used by the Partner Apps to register, manage sessions a
 ```java
 	buildscript {
 		repositories {
-			maven { url "https://platform.ekstep.in/downloads/content/repositories/releases" }
+			maven { url "https://platform.ekstep.in/downloads/content/repositories/production" }
 		}
 	}
     
 	repositories {
-		maven { url "https://platform.ekstep.in/downloads/content/repositories/releases" }
+		maven { url "https://platform.ekstep.in/downloads/content/repositories/production" }
 	}
 
 	dependencies {
-	    compile 'org.ekstep.genieservices:commons:0.1.231'
-        compile 'org.ekstep.genieservices:genie-integration:0.1.231'
+	    compile "org.ekstep.genieservices:genie-integration:1.0.32"
 	}
 ```
 **2. Initiaiize Genie SDK:**
