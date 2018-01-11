@@ -34,13 +34,13 @@ public class PartnerApps extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        GenieSDK.init(this, "org.ekstep.genie");
+        GenieSDK.init(this, "org.ekstep.genieservices");
     }
 }
 ```
 
 **3. Register Partner:**
-    Partner App will register only once. After successful registration it could be start session and send partner data to Genie Services
+    Partner App will register only once. After successful registration, it could start session and send partner data to Genie Services
 ```java
     //Sample code
     PartnerData partnerData = new PartnerData(null, null, PARTNER_ID, null, PARTNER_PUBLIC_KEY);
